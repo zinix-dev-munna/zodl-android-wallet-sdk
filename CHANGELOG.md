@@ -7,6 +7,24 @@ and this library adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `ConsensusBranchId.NU8` (`0x42E13092`), so `validateConsensusBranch` and the server checks recognise the NU8
+  consensus branch. An exhaustive `when` over `ConsensusBranchId` needs a branch for it.
+
+### Changed
+- NU8 backport. The Rust backend builds on the librustzcash NU8 backport (revision `39f34953`, on top of the
+  `9a3ffd33` zcash_client_backend 0.25 and Arti 0.44 revision; crate versions unchanged). It adds the NU8 network
+  upgrade and consensus branch, which activates on mainnet at height 3,685,000 and on testnet at 4,726,000. Without
+  it an 8.2.0 wallet stops syncing at activation (the server reports a branch the SDK does not know) and builds
+  sends for the wrong branch. `pczt_ledger`, `zcash_voting`, `voting-circuits`, `voting-crypto-deps` and
+  `zakura-wallet-lib` are taken from their NU8 backport revisions by `[patch.crates-io]`.
+- From NU8 the transaction builder refuses a transaction that adds value to the Sapling pool (ZIP 219).
+- Ledger: `pczt_ledger` 0.1.0-pre.1 refuses NU8 PCZTs before the first APDU, so a Ledger account cannot sign a
+  transaction for the NU8 branch in this release.
+- A transaction's consensus branch is now checked against the branch of the target height's era (read from the Rust
+  layer) instead of only the NU7 boundary. Without this, every NU8 transaction would be refused locally as built for
+  another branch once NU8 is active.
+
 ## [8.2.0] - 2026-11-30
 
 ### Added
