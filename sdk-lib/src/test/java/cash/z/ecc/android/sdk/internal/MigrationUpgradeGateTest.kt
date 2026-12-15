@@ -36,25 +36,38 @@ class MigrationUpgradeGateTest {
     }
 
     @Test
-    fun opens_at_activation() {
-        assertEquals(MigrationGatePhase.Open, phase(nu7))
-        assertEquals(MigrationGatePhase.Open, phase(nu7 + 1_000_000))
+    fun pauses_between_nu7_and_nu8_until_nu8() {
+        val nu8 = BlockHeight(MAINNET_NU8_HEIGHT)
+        assertEquals(MigrationGatePhase.PausedUntil(nu8), phase(nu7))
+        assertEquals(MigrationGatePhase.PausedUntil(nu8), phase(MAINNET_NU8_HEIGHT - 1))
+    }
+
+    @Test
+    fun opens_at_nu8() {
+        assertEquals(MigrationGatePhase.Open, phase(MAINNET_NU8_HEIGHT))
+        assertEquals(MigrationGatePhase.Open, phase(MAINNET_NU8_HEIGHT + 1_000_000))
     }
 
     @Test
     fun bypass_opens_the_gate() {
         assertEquals(MigrationGatePhase.Open, phase(nu7 - 1_000, bypass = true))
         assertEquals(MigrationGatePhase.Open, phase(nu7 - 1, bypass = true))
+        assertEquals(MigrationGatePhase.Open, phase(MAINNET_NU8_HEIGHT - 1, bypass = true))
     }
 
     @Test
-    fun uses_the_networks_own_activation_height() {
+    fun uses_the_networks_own_activation_heights() {
         val testnetNu7 = BlockSpacing.nu7ActivationHeight(ZcashNetwork.Testnet)!!
-        assertEquals(MigrationGatePhase.Open, phase(testnetNu7.value, network = ZcashNetwork.Testnet))
+        val testnetNu8 = BlockHeight(TESTNET_NU8_HEIGHT)
         assertEquals(
             MigrationGatePhase.PausedUntil(testnetNu7),
             phase(testnetNu7.value - 1, network = ZcashNetwork.Testnet)
         )
+        assertEquals(
+            MigrationGatePhase.PausedUntil(testnetNu8),
+            phase(testnetNu7.value, network = ZcashNetwork.Testnet)
+        )
+        assertEquals(MigrationGatePhase.Open, phase(testnetNu8.value, network = ZcashNetwork.Testnet))
     }
 
     @Test

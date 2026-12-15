@@ -3667,7 +3667,7 @@ pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_MigrationRustBackend_
             }
         };
         let out = [i64::from(verdict.code()), verdict.activation_height()];
-        let arr = env.new_long_array(out.len() as i32)?;
+        let arr = env.new_long_array(i32::try_from(out.len())?)?;
         env.set_long_array_region(&arr, 0, &out)?;
         Ok(arr.into_raw())
     });

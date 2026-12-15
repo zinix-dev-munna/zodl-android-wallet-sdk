@@ -348,7 +348,7 @@ crate-type = ["staticlib", "cdylib"]
 #zip321 = { git = "https://github.com/zcash/librustzcash", rev = "REPLACE_ME" }
 
 # Tor hotfix: librustzcash 0.25.0 (branch michal/zcb-0.25.0-arti-0.44) moved to Arti 0.44 (zodl-slipstream
-# comes from crates.io). Arti 0.43's guard sampler
+# 0.7.1 comes from its git patch below). Arti 0.43's guard sampler
 # returns no guards while the Tor consensus omits its bandwidth-weights line, so Tor never builds a
 # circuit. Every librustzcash crate in the graph is pinned to the same revision, because they
 # depend on each other by path. Remove these pins once a librustzcash release ships Arti 0.44 or later.

@@ -49,18 +49,39 @@ impl UpgradeVerdict {
     }
 }
 
-/// Whether `branch` belongs to an upgrade that activates after `next_height`.
+/// How the consensus branch a transfer was built for relates to the era of the wallet's next height.
+enum BranchEra {
+    /// The branch of the era `next_height` is in.
+    Current,
+    /// The branch of an upgrade that activates after `next_height`.
+    Later,
+    /// An older branch than the era's, or one this build does not know.
+    Earlier,
+}
+
+/// Places `branch` relative to `era`, the branch of the era `next_height` is in.
 ///
 /// The engine builds each transfer for the later of its scheduled height and the commit target,
 /// so a run committed before an upgrade can already hold transfers built for the upgrade's branch
 /// when they are scheduled past its activation. Those wait for their own era and are not stranded.
-/// A branch ID this build does not know, or one whose upgrade has no activation height on
-/// `params`, is not known to be in the future and stays subject to the check.
-fn activates_after<P: Parameters>(params: &P, branch: u32, next_height: BlockHeight) -> bool {
-    BranchId::try_from(branch)
-        .ok()
-        .and_then(|branch| branch.height_bounds(params))
+/// A branch whose upgrade has no activation height on `params` is not known to be in the future
+/// and counts as [`BranchEra::Earlier`], so it stays subject to the check.
+fn branch_era<P: Parameters>(
+    params: &P,
+    branch: BranchId,
+    era: BranchId,
+    next_height: BlockHeight,
+) -> BranchEra {
+    if branch == era {
+        BranchEra::Current
+    } else if branch
+        .height_bounds(params)
         .is_some_and(|(lower, _)| lower > next_height)
+    {
+        BranchEra::Later
+    } else {
+        BranchEra::Earlier
+    }
 }
 
 /// Judges a run's `(state, pczt)` rows once the wallet's next height has reached the NU7
@@ -86,7 +107,6 @@ pub(crate) fn upgrade_verdict<'a, P: Parameters>(
     let activation = era
         .height_bounds(params)
         .map_or(nu7, |(lower, _)| lower.max(nu7));
-    let next_branch = u32::from(era);
     let mut awaiting_scan = false;
     for (state, pczt) in rows {
         // A transaction that was never proved or broadcast cannot have reached the network.
@@ -98,7 +118,11 @@ pub(crate) fn upgrade_verdict<'a, P: Parameters>(
         let Some(branch) = pczt_consensus_branch_id(pczt) else {
             continue;
         };
-        if branch == next_branch || activates_after(params, branch, next_height) {
+        // A branch ID this build does not know stays subject to the check.
+        let placed = BranchId::try_from(branch).map_or(BranchEra::Earlier, |branch| {
+            branch_era(params, branch, era, next_height)
+        });
+        if matches!(placed, BranchEra::Current | BranchEra::Later) {
             continue;
         }
         if !may_have_been_sent {
