@@ -352,20 +352,20 @@ crate-type = ["staticlib", "cdylib"]
 # returns no guards while the Tor consensus omits its bandwidth-weights line, so Tor never builds a
 # circuit. Every librustzcash crate in the graph is pinned to the same revision, because they
 # depend on each other by path. Remove these pins once a librustzcash release ships Arti 0.44 or later.
-equihash = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-f4jumble = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-pczt = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_address = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_client_backend = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_client_sqlite = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_encoding = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_keys = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_pool_migration = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_primitives = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_proofs = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_protocol = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zcash_transparent = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
-zip321 = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c54302d71ee3a1aae5140a28f3bdd" }
+equihash = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+f4jumble = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+pczt = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_address = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_client_backend = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_client_sqlite = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_encoding = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_keys = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_pool_migration = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_primitives = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_proofs = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_protocol = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zcash_transparent = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
+zip321 = { git = "https://github.com/zcash/librustzcash", rev = "bfb6f9e67ac37aa1b0d5241eca0fcf155548b92f" }
 
 # NU8 point release (SDK 8.2.1): the revision above is the librustzcash NU8 backport on top of the
 # Tor hotfix. It adds BranchId::Nu8 (0x42E13092), which activates on mainnet at 3_685_000; SDK 8.2.0

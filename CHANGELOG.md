@@ -14,7 +14,7 @@ and this library adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   consensus branch. An exhaustive `when` over `ConsensusBranchId` needs a branch for it.
 
 ### Changed
-- NU8 backport. The Rust backend builds on the librustzcash NU8 backport (revision `39f34953`, on top of the
+- NU8 backport. The Rust backend builds on the librustzcash NU8 backport (revision `bfb6f9e6`, on top of the
   `9a3ffd33` zcash_client_backend 0.25 and Arti 0.44 revision; crate versions unchanged). It adds the NU8 network
   upgrade and consensus branch, which activates on mainnet at height 3,685,000 and on testnet at 4,726,000. Without
   it an 8.2.0 wallet stops syncing at activation (the server reports a branch the SDK does not know) and builds
