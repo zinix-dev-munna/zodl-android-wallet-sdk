@@ -342,9 +342,6 @@ mod tests {
             verdict(&rows, MAINNET_NU8, Some(MAINNET_NU8 - 1)),
             interrupted(MAINNET_NU8)
         );
-        assert_eq!(
-            verdict(&rows, MAINNET_NU8 - 1, None),
-            UpgradeVerdict::Clear
-        );
+        assert_eq!(verdict(&rows, MAINNET_NU8 - 1, None), UpgradeVerdict::Clear);
     }
 }
