@@ -292,11 +292,13 @@ mod tests {
     }
 
     #[test]
-    fn an_nu8_transaction_without_an_nu8_height_is_still_judged() {
+    fn an_nu8_transaction_in_the_mainnet_nu7_era_is_left_alone() {
+        // Mainnet has an NU8 height with the backport, so a transaction built for NU8's branch is built for a
+        // later upgrade than the NU7 era the next block is in. The gate does not judge it.
         let nu8 = pczt_for(BranchId::Nu8);
         assert_eq!(
             verdict(&[(MigrationTxState::Signed, &nu8)], MAINNET_NU7, None),
-            interrupted(MAINNET_NU7)
+            UpgradeVerdict::Clear
         );
     }
 
