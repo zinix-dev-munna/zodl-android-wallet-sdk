@@ -8579,7 +8579,7 @@ dependencies = [
 
 [[package]]
 name = "zcash-android-wallet-sdk"
-version = "8.2.0"
+version = "8.2.1"
 dependencies = [
  "anyhow",
  "base64",

@@ -7,6 +7,8 @@ and this library adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [8.2.1] - 2026-12-15
+
 ### Added
 - `ConsensusBranchId.NU8` (`0x42E13092`), so `validateConsensusBranch` and the server checks recognise the NU8
   consensus branch. An exhaustive `when` over `ConsensusBranchId` needs a branch for it.
