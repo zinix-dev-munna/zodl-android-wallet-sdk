@@ -372,7 +372,7 @@ zip321 = { git = "https://github.com/zcash/librustzcash", rev = "39f34953b88c543
 # stops syncing there. Crate versions are unchanged, so every crate stays a single copy.
 # The forks below carry the NU8 branch id for pczt_ledger and the voting crates. Each patches the
 # crates.io crate, and every crate a repository provides is pinned to the same revision.
-pczt_ledger = { git = "https://github.com/zodl-inc/pczt-ledger", rev = "2bc63c2ed35acf46c1cb16383f995b7ea49521dc" }
+pczt_ledger = { git = "https://github.com/zodl-inc/pczt-ledger", rev = "b320099ae7b89090d05308dc2a8ff8eefb4e103e" }
 zcash_voting = { git = "https://github.com/zodl-inc/zcash_voting", rev = "6f3490075166e8e768e61e0e1e010983560949ba" }
 voting-circuits = { git = "https://github.com/zodl-inc/voting-circuits", rev = "107893858cf489e0ff5a3790434142710be915c3" }
 voting-crypto-deps = { git = "https://github.com/zodl-inc/voting-circuits", rev = "107893858cf489e0ff5a3790434142710be915c3" }
