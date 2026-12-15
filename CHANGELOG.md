@@ -24,6 +24,11 @@ and this library adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A transaction's consensus branch is now checked against the branch of the target height's era (read from the Rust
   layer) instead of only the NU7 boundary. Without this, every NU8 transaction would be refused locally as built for
   another branch once NU8 is active.
+- The Orchard to Ironwood migration upgrade gate covers every gated upgrade, NU8 included. On mainnet new scheduled
+  migration work stays paused until NU8 activates at 3,685,000 (on testnet at 4,726,000); the immediate lane stays
+  open. A scheduled run that was signed before an activation and is still unmined after it is reported as interrupted
+  instead of being broadcast, with the activation height of the upgrade it refers to. A transfer built for the branch
+  of a later upgrade is left alone by the gate.
 
 ## [8.2.0] - 2026-11-30
 
