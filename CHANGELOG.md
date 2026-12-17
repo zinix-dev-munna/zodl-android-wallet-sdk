@@ -7,6 +7,10 @@ and this library adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Carries the NU8 backport of 8.2.1 into this line (see `[8.2.1]` below): `ConsensusBranchId.NU8`, the librustzcash NU8
+  revision and the NU8-aware migration gate, so an 8.3.x wallet also follows the NU8 activation.
+
 ## [8.3.0] - 2026-12-08
 
 ### Changed
@@ -36,6 +40,31 @@ and this library adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   optional preset amount, not the device IP; Coinbase learns the address with the user's identity, IP and payment
   method, and the bought ZEC arrives transparent. `Synchronizer.createCoinbaseOnrampBuyRequest` has a default
   implementation that throws `UnsupportedOperationException`, so custom implementations keep compiling.
+
+## [8.2.1] - 2026-12-15
+
+### Added
+- `ConsensusBranchId.NU8` (`0x42E13092`), so `validateConsensusBranch` and the server checks recognise the NU8
+  consensus branch. An exhaustive `when` over `ConsensusBranchId` needs a branch for it.
+
+### Changed
+- NU8 backport. The Rust backend builds on the librustzcash NU8 backport (revision `bfb6f9e6`, on top of the
+  `9a3ffd33` zcash_client_backend 0.25 and Arti 0.44 revision; crate versions unchanged). It adds the NU8 network
+  upgrade and consensus branch, which activates on mainnet at height 3,685,000 and on testnet at 4,726,000. Without
+  it an 8.2.0 wallet stops syncing at activation (the server reports a branch the SDK does not know) and builds
+  sends for the wrong branch. `pczt_ledger`, `zcash_voting`, `voting-circuits`, `voting-crypto-deps` and
+  `zakura-wallet-lib` are taken from their NU8 backport revisions by `[patch.crates-io]`.
+- From NU8 the transaction builder refuses a transaction that adds value to the Sapling pool (ZIP 219).
+- Ledger: `pczt_ledger` 0.1.0-pre.1 refuses NU8 PCZTs before the first APDU, so a Ledger account cannot sign a
+  transaction for the NU8 branch in this release.
+- A transaction's consensus branch is now checked against the branch of the target height's era (read from the Rust
+  layer) instead of only the NU7 boundary. Without this, every NU8 transaction would be refused locally as built for
+  another branch once NU8 is active.
+- The Orchard to Ironwood migration upgrade gate covers every gated upgrade, NU8 included. On mainnet new scheduled
+  migration work stays paused until NU8 activates at 3,685,000 (on testnet at 4,726,000); the immediate lane stays
+  open. A scheduled run that was signed before an activation and is still unmined after it is reported as interrupted
+  instead of being broadcast, with the activation height of the upgrade it refers to. A transfer built for the branch
+  of a later upgrade is left alone by the gate.
 
 ## [8.2.0] - 2026-11-30
 
